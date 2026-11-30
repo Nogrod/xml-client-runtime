@@ -9,7 +9,7 @@
   "license": "MIT",
   "require": {
     "php": "^8.0",
-    "guzzlehttp/psr7": "^2.12.3",
+    "guzzlehttp/psr7": "^2.12.3 || ^3.0",
     "php-http/discovery": "^1.0",
     "php-http/httplug": "^2.0",
     "psr/http-client": "^1.0",

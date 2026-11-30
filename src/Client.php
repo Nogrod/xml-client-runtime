@@ -318,7 +318,12 @@ abstract class Client
     protected function withHeaders(RequestInterface $request, array $headers): RequestInterface|MessageInterface
     {
         foreach ($headers as $key => $value) {
-            $request = $request->withHeader($key, $value);
+            // PSR-7 implementations like guzzlehttp/psr7 3 only accept strings, so cast
+            // scalar config values like the eBay site id (int) the way psr7 2 did.
+            $request = $request->withHeader(
+                $key,
+                is_array($value) ? array_map(static fn ($v): string => (string) $v, $value) : (string) $value
+            );
         }
 
         return $request;
