@@ -318,6 +318,11 @@ abstract class Client
     protected function withHeaders(RequestInterface $request, array $headers): RequestInterface|MessageInterface
     {
         foreach ($headers as $key => $value) {
+            // guzzlehttp/psr7 3 rejects a header without values, which psr7 2 sent as none at all.
+            if ([] === $value) {
+                continue;
+            }
+
             // PSR-7 implementations like guzzlehttp/psr7 3 only accept strings, so cast
             // scalar config values like the eBay site id (int) the way psr7 2 did.
             $request = $request->withHeader(
